@@ -972,7 +972,10 @@ describe('TableTooltip._applyBorderColor', () => {
     tt._syncBorderColorStrip();
     expect(tt._borderColorStrip.style.background).toContain('0, 255, 0');
     tt._applyBorderColor('');
-    expect(tt._borderColorStrip.style.background).toBe('transparent');
+    // Read the longhand: browsers serialize the `background` shorthand of
+    // `transparent` as "none" (Chromium does; jsdom 31 follows it), so the
+    // shorthand's text differs between engines while the colour does not.
+    expect(tt._borderColorStrip.style.backgroundColor).toBe('transparent');
   });
 });
 
