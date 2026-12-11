@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { Editor } from '../../src/js/module/Editor.js';
+import { Editor as BaseEditor } from '../../src/js/module/Editor.js';
 import { sanitiseHTML } from '../../src/js/core/sanitise.js';
 
 // execCommand is not implemented in jsdom
@@ -7,7 +7,24 @@ if (typeof document.execCommand !== 'function') {
   Object.defineProperty(document, 'execCommand', { value: vi.fn(() => true), configurable: true, writable: true });
 }
 
+/**
+ * Every Editor a test creates, destroyed after it. Many tests run a command,
+ * which schedules the 400 ms snapshot timer, and end without destroying the
+ * editor; when the timer outlived the file it called getHTML() after the
+ * environment was torn down and threw `NodeFilter is not defined` as an
+ * unhandled error, failing the run although every test passed. destroy()
+ * clears the timer, as it does in production, and is safe to call twice.
+ */
+const live = [];
+class Editor extends BaseEditor {
+  constructor(...args) {
+    super(...args);
+    live.push(this);
+  }
+}
+
 afterEach(() => {
+  while (live.length) live.pop().destroy();
   document.body.innerHTML = '';
   window.getSelection().removeAllRanges();
   vi.clearAllMocks();
