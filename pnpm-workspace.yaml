@@ -1,8 +1,12 @@
 packages:
   - packages/*
 overrides:
-  form-data: 4.0.6
-  ws: 8.21.0
+  # Ranges, not exact pins: an exact pin also blocks the next security fix.
+  # ws was pinned to 8.21.0 (the fix for GHSA-96hv-2xvq-fx4p), which then held
+  # it below the fix for GHSA-37g9-w4hg-h9qr (< 8.23.0, memory DoS through
+  # unbounded pong responses; reached via @vitest/browser).
+  form-data: '^4.0.6'
+  ws: '^8.23.0'
   # Transitive dev-only advisories, all reached through build tooling only
   # (eslint>minimatch, vite/vitest, @vitejs/plugin-vue>vue>@vue/compiler-sfc):
   #   brace-expansion  GHSA — DoS via unbounded intermediate arrays
