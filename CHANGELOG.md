@@ -9,13 +9,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.3.2] - 2026-12-11
+
+A maintenance release: no change to the editor's code, options, events or API. The dev tooling is updated and the security audit is clean again; releases now tag with their full notes.
+
 ### Changed
 
+- **Releases are tagged with their full notes.** Auto Release takes the annotated tag's message and the GitHub Release body from `docs/releases/v<version>.md`, which is reviewed in the version-bump pull request. A test fails CI when that file is missing or incomplete.
 - **Dev tooling, no change to the published packages.**
   - The CI audit is clean again. An exact `ws` override (`8.21.0`) had held ws below the fix for GHSA-37g9-w4hg-h9qr, and ESLint 10.8 carried a vulnerable `cross-spawn`. The `ws` and `form-data` overrides are ranges now, and ESLint is 10.16.
   - Vitest 5 and jsdom 31. One test read the `background` shorthand, which browsers and jsdom 31 serialize as `none` for `transparent`; it reads `backgroundColor` now. Coverage thresholds are re-tightened to the figures Vitest 5 reports.
   - The audit no longer ignores GHSA-fc5q-39xc-vjpf (picomatch): GitHub withdrew that advisory on 2026-11-18, and the audit passes without the exception.
   - Dependabot opens its pull requests against `dev`.
+
+### Fixed
+
+- **A flaky unhandled error in the test suite.** 47 Editor tests left the 400 ms snapshot timer pending, and one that outlived its file threw `NodeFilter is not defined` after the environment was torn down. The tests now destroy every editor they create. The library was not affected: `Editor.destroy()` already clears the timer.
 
 ## [4.3.1] - 2026-11-21
 
