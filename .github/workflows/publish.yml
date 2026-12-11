@@ -17,10 +17,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           version: 11.1.3
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: pnpm
@@ -55,12 +55,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           version: 11.1.3
 
       - name: Setup Node.js
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
           registry-url: 'https://registry.npmjs.org'
@@ -142,9 +142,15 @@ jobs:
         if: steps.react_check.outputs.should_publish == 'true'
         run: pnpm --filter autumnnote-plus-react build
 
+      # pnpm packs (it turns the workspace:* devDependency into a real version);
+      # npm publishes, as for the core. pnpm 11.1.3's own provenance client
+      # failed with "error creating tlog entry - (500)" on every attempt for
+      # 4.3.2 while npm's succeeded, so npm signs every package.
       - name: Publish autumnnote-plus-react
         if: steps.react_check.outputs.should_publish == 'true'
-        run: pnpm --filter autumnnote-plus-react publish --access public --no-git-checks
+        run: |
+          pnpm --filter autumnnote-plus-react pack --pack-destination "$RUNNER_TEMP/react"
+          npm publish "$RUNNER_TEMP"/react/autumnnote-plus-react-*.tgz --access public
 
       - name: Skip autumnnote-plus-react
         if: steps.react_check.outputs.should_publish == 'false'
@@ -168,9 +174,15 @@ jobs:
         if: steps.vue_check.outputs.should_publish == 'true'
         run: pnpm --filter autumnnote-plus-vue build
 
+      # pnpm packs (it turns the workspace:* devDependency into a real version);
+      # npm publishes, as for the core. pnpm 11.1.3's own provenance client
+      # failed with "error creating tlog entry - (500)" on every attempt for
+      # 4.3.2 while npm's succeeded, so npm signs every package.
       - name: Publish autumnnote-plus-vue
         if: steps.vue_check.outputs.should_publish == 'true'
-        run: pnpm --filter autumnnote-plus-vue publish --access public --no-git-checks
+        run: |
+          pnpm --filter autumnnote-plus-vue pack --pack-destination "$RUNNER_TEMP/vue"
+          npm publish "$RUNNER_TEMP"/vue/autumnnote-plus-vue-*.tgz --access public
 
       - name: Skip autumnnote-plus-vue
         if: steps.vue_check.outputs.should_publish == 'false'
