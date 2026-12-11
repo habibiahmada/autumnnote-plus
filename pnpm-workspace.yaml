@@ -26,7 +26,7 @@ overrides:
   undici: '>=8.10.2'
   source-map-js: '>=1.2.2'
   # Caret, not >=: a vite major would change the build, not just patch it.
-  vite: '^8.2.4'
+  vite: '^8.4.2'
 auditConfig:
   # picomatch <=4.0.7 (GHSA-fc5q-39xc-vjpf, ReDoS through repeated extglobs).
   # No patched release exists yet: 4.0.7 is the latest on npm, so there is

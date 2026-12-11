@@ -12,7 +12,7 @@ overrides:
   nanoid: '>=3.3.17'
   undici: '>=8.10.2'
   source-map-js: '>=1.2.2'
-  vite: ^8.2.4
+  vite: ^8.4.2
 
 importers:
 
@@ -586,7 +586,7 @@ packages:
     resolution: {integrity: sha512-ESHe2nVa454xILK3YHLF0NCbtk6CMib3VdxAcGuyis1P6amD5WtTxkPXrQc6s6NtGzqz/Nf9aNA22wJJA8rK7g==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
-      vite: ^8.2.4
+      vite: ^8.4.2
       vue: ^3.2.25 || ^3.6.0-rc.15
 
   '@vitest/browser-playwright@4.1.12':
@@ -616,7 +616,7 @@ packages:
     resolution: {integrity: sha512-fKShNpKZzupWZuY0z7egydvL0sqW4INEZBEExMBMAa6izlENEVHwoXgdaTCaBZ5fwlr4xf2o1wXC83n9RpO+NA==}
     peerDependencies:
       msw: ^2.4.9
-      vite: ^8.2.4
+      vite: ^8.4.2
     peerDependenciesMeta:
       msw:
         optional: true
@@ -1420,7 +1420,7 @@ packages:
       '@vitest/ui': 4.1.12
       happy-dom: '*'
       jsdom: '*'
-      vite: ^8.2.4
+      vite: ^8.4.2
     peerDependenciesMeta:
       '@edge-runtime/vm':
         optional: true
