@@ -68,9 +68,9 @@
     "vue": ">=3.4.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^6.0.8",
+    "@vitejs/plugin-vue": "^6.1.1",
     "autumnnote-plus": "workspace:*",
-    "vite": "^8.2.1",
-    "vue": "^3.5.42"
+    "vite": "^8.4.2",
+    "vue": "^3.5.47"
   }
 }
