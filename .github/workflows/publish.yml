@@ -142,9 +142,15 @@ jobs:
         if: steps.react_check.outputs.should_publish == 'true'
         run: pnpm --filter autumnnote-plus-react build
 
+      # pnpm packs (it turns the workspace:* devDependency into a real version);
+      # npm publishes, as for the core. pnpm 11.1.3's own provenance client
+      # failed with "error creating tlog entry - (500)" on every attempt for
+      # 4.3.2 while npm's succeeded, so npm signs every package.
       - name: Publish autumnnote-plus-react
         if: steps.react_check.outputs.should_publish == 'true'
-        run: pnpm --filter autumnnote-plus-react publish --access public --no-git-checks
+        run: |
+          pnpm --filter autumnnote-plus-react pack --pack-destination "$RUNNER_TEMP/react"
+          npm publish "$RUNNER_TEMP"/react/autumnnote-plus-react-*.tgz --access public
 
       - name: Skip autumnnote-plus-react
         if: steps.react_check.outputs.should_publish == 'false'
@@ -168,9 +174,15 @@ jobs:
         if: steps.vue_check.outputs.should_publish == 'true'
         run: pnpm --filter autumnnote-plus-vue build
 
+      # pnpm packs (it turns the workspace:* devDependency into a real version);
+      # npm publishes, as for the core. pnpm 11.1.3's own provenance client
+      # failed with "error creating tlog entry - (500)" on every attempt for
+      # 4.3.2 while npm's succeeded, so npm signs every package.
       - name: Publish autumnnote-plus-vue
         if: steps.vue_check.outputs.should_publish == 'true'
-        run: pnpm --filter autumnnote-plus-vue publish --access public --no-git-checks
+        run: |
+          pnpm --filter autumnnote-plus-vue pack --pack-destination "$RUNNER_TEMP/vue"
+          npm publish "$RUNNER_TEMP"/vue/autumnnote-plus-vue-*.tgz --access public
 
       - name: Skip autumnnote-plus-vue
         if: steps.vue_check.outputs.should_publish == 'false'
