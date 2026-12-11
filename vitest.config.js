@@ -24,29 +24,30 @@ export default defineConfig({
       // Thresholds sit ~1-2 points under the measured figures. Kept close on
       // purpose: a floor with six points of slack cannot fail, so it stops
       // being a regression guard and becomes decoration. Re-tighten these
-      // whenever coverage climbs meaningfully above them.
+      // whenever coverage climbs meaningfully above them. Figures as measured by
+      // @vitest/coverage-v8 5 (it counts a little higher than 4 did).
       thresholds: {
-        lines: 92,        // actual 93.2
-        statements: 88,   // actual 89.3
-        functions: 84,    // actual 85.9
-        branches: 75,     // actual 76.5
+        lines: 93,        // actual 94.6
+        statements: 89,   // actual 90.8
+        functions: 86,    // actual 88.1
+        branches: 78,     // actual 79.9
         // Files with heavy pointer/canvas interaction that jsdom cannot drive
         // fully. Vitest excludes glob-matched files from the global figures,
         // so these are their own complete budget — not an exemption.
         'src/js/module/ImageCropOverlay.js': {
           lines: 95,      // actual 97.0
-          functions: 90,  // actual 93.2
-          branches: 66,   // actual 68.7
+          functions: 91,  // actual 93.2
+          branches: 67,   // actual 68.7
         },
         'src/js/module/IconDialog.js': {
-          lines: 98,      // actual 99.0
-          functions: 85,  // actual 86.7
-          branches: 71,   // actual 73.3
+          lines: 98,      // actual 99.1
+          functions: 86,  // actual 87.5
+          branches: 73,   // actual 74.8
         },
         'src/js/module/TableTooltip.js': {
-          lines: 92,      // actual 93.5
-          functions: 78,  // actual 80.1
-          branches: 65,   // actual 67.1
+          lines: 92,      // actual 93.4
+          functions: 79,  // actual 80.4
+          branches: 65,   // actual 66.0
         },
       },
     },
